@@ -1,0 +1,49 @@
+<div class="page">
+  <div class="card">
+
+    <h2>Customer Registration</h2>
+
+    <form [formGroup]="registerForm" (ngSubmit)="submit()">
+
+      <input placeholder="Consumer Number" formControlName="consumerNumber">
+      <div *ngIf="registerForm.controls.consumerNumber.touched &&
+                  registerForm.controls.consumerNumber.invalid">
+        Please enter a valid Consumer Number.
+      </div>
+
+      <input placeholder="Full Name" formControlName="fullName">
+
+      <textarea placeholder="Address" formControlName="address"></textarea>
+
+      <input placeholder="Email" formControlName="email">
+      <div *ngIf="registerForm.controls.email.touched &&
+                  registerForm.controls.email.invalid">
+        Incorrect email format.
+      </div>
+
+      <input placeholder="Mobile Number" formControlName="mobileNumber">
+      <div *ngIf="registerForm.controls.mobileNumber.touched &&
+                  registerForm.controls.mobileNumber.invalid">
+        Mobile number is invalid.
+      </div>
+
+      <select formControlName="customerType">
+        <option>Residential</option>
+        <option>Commercial</option>
+      </select>
+
+      <input placeholder="Electrical Section" formControlName="electricalSection">
+      <input placeholder="User ID" formControlName="userId">
+
+      <input type="password" placeholder="Password" formControlName="password">
+      <input type="password" placeholder="Confirm Password" formControlName="confirmPassword">
+
+      <div *ngIf="errorMessage">{{ errorMessage }}</div>
+
+      <button type="submit">Register</button>
+    </form>
+
+    <p class="success" *ngIf="successMessage">{{ successMessage }}</p>
+
+  </div>
+</div>

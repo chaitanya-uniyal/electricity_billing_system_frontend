@@ -1,0 +1,38 @@
+<div class="page">
+
+  <!-- Top Bar -->
+  <div class="top-bar">
+    <span>Welcome, {{ homeData?.customerName }}</span>
+    <button (click)="logout()">Logout</button>
+  </div>
+
+  <!-- Profile Section -->
+  <div class="card">
+    <h3>Profile Information</h3>
+    <p><b>Consumer Number:</b> {{ homeData?.consumerNumber }}</p>
+    <p><b>Billing Address:</b> {{ homeData?.address }}</p>
+    <a class="link">Profile / Account Settings</a>
+  </div>
+
+  <!-- Navigation -->
+  <div class="nav-grid">
+    <button (click)="viewBills()">View Bills</button>
+    <button>Pay Bill</button>
+    <button>Bill History</button>
+    <button>Register Complaint</button>
+    <button>Complaint Status</button>
+  </div>
+
+  <!-- Current Bill Summary -->
+  <div class="card">
+    <h3>Current Bill Summary</h3>
+    <p>Billing Period: {{ homeData?.billingPeriod }}</p>
+    <p>Due Date: {{ homeData?.dueDate }}</p>
+    <p>Amount Due: ₹{{ homeData?.amountDue }}</p>
+
+    <button *ngIf="homeData?.billPaid === false">
+      Pay Now
+    </button>
+  </div>
+
+</div>

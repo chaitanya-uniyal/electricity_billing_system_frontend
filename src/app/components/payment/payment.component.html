@@ -1,0 +1,44 @@
+<h2>Payment Summary</h2>
+
+<table>
+  <tr>
+    <th>Select</th>
+    <th>Consumer No</th>
+    <th>Bill Date</th>
+    <th>Period</th>
+    <th>Amount</th>
+    <th>Due Date</th>
+  </tr>
+
+  <tr *ngFor="let bill of selectedBills">
+    <td>
+      <input type="checkbox" checked disabled>
+    </td>
+    <td>{{ bill.consumerNumber }}</td>
+    <td>{{ bill.billDate }}</td>
+    <td>{{ bill.billPeriod }}</td>
+    <td>₹{{ bill.payableAmount }}</td>
+    <td>{{ bill.dueDate }}</td>
+  </tr>
+</table>
+
+<p><b>Total:</b> ₹{{ totalAmount }}</p>
+
+<label>
+  Payment Method:
+  <select [(ngModel)]="paymentMethod">
+  <option value="">Select</option>
+  <option *ngFor="let method of paymentMethods">
+    {{ method }}
+  </option>
+</select>
+
+</label>
+
+<br><br>
+
+<button [disabled]="!selectedBills.length" (click)="proceedToPayment()">
+  Proceed to Payment
+</button>
+
+<button (click)="back()">Back</button>

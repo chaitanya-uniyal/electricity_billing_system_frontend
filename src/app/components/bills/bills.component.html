@@ -1,0 +1,56 @@
+<div class="page">
+
+<h2>View Bills</h2>
+
+<table>
+  <thead>
+    <tr>
+      <th>Select</th>
+      <th>Consumer No</th>
+      <th>Bill No</th>
+      <th>Status</th>
+      <th>Type</th>
+      <th>Conn Status</th>
+      <th>Mobile</th>
+      <th>Period</th>
+      <th>Bill Date</th>
+      <th>Due Date</th>
+      <th>Disconnect Date</th>
+      <th>Due Amount</th>
+      <th>Payable Amount</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr *ngFor="let bill of bills">
+      <td>
+        <input type="checkbox" [(ngModel)]="bill.selected"
+               (change)="toggleSelection(bill)">
+      </td>
+      <td>{{ bill.consumerNumber }}</td>
+      <td>{{ bill.billNumber }}</td>
+      <td>{{ bill.paymentStatus }}</td>
+      <td>{{ bill.connectionType }}</td>
+      <td>{{ bill.connectionStatus }}</td>
+      <td>{{ bill.mobileNumber }}</td>
+      <td>{{ bill.billPeriod }}</td>
+      <td>{{ bill.billDate }}</td>
+      <td>{{ bill.dueDate }}</td>
+      <td>{{ bill.disconnectionDate }}</td>
+      <td>₹{{ bill.dueAmount }}</td>
+      <td>
+        <input type="number" [(ngModel)]="bill.payableAmount"
+               [disabled]="!bill.selected">
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<p><b>Total Amount:</b> ₹{{ totalAmount }}</p>
+
+<button (click)="proceedToPay()">Proceed to Pay</button>
+
+<p class="error" *ngIf="errorMessage">{{ errorMessage }}</p>
+
+
+</div>
